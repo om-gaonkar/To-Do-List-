@@ -1,0 +1,81 @@
+#root {
+  padding: 2rem;
+  text-align: center;
+  font-family: cursive;
+}
+* {
+  margin: 0;
+  padding: 0;
+}
+.main {
+  display: flex;
+  justify-content: center;
+}
+.heading {
+  color: #0cd8ac;
+  padding: 20px;
+}
+
+.container {
+  background-color: #101114;
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 540px;
+  width: 100%;
+}
+
+.todoInput {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  position: relative;
+}
+.todoInput input {
+  width: 100%;
+  border-radius: 20px;
+  padding: 10px;
+}
+.todoInput button {
+  position: absolute;
+  right: 0;
+  border-radius: 1000px;
+  padding: 0px 30px;
+  height: 100%;
+  background-color: #0cd8ac;
+}
+
+.todoList {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  border-radius: 15px;
+  align-items: center;
+  background-color: rgb(44, 40, 40);
+  margin-top: 10px;
+}
+
+.todoData {
+  margin-left: 15px;
+}
+.todoLabel {
+  padding-right: 0;
+  padding-left: 15px;
+  flex-grow: 1;
+  color: rgb(255, 255, 255);
+  font-size: 1rem;
+}
+
+.todoButton {
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  background-color: #0cd8ac;
+}
+
+.ulList {
+  list-style-type: none;
+  margin: 0;
+}
