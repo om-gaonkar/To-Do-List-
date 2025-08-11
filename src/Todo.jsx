@@ -19,7 +19,7 @@ function Todo() {
         e.preventDefault()
         if (userInput) {
             setTodoList((todoList) => {
-                const updatedList = [...todoList, userInput];
+                const updatedList = [...todoList, { text: userInput, completed: false }];
                 console.log(updatedList)
                 setUserInput('')
                 savetolocalStorage(updatedList)
@@ -43,7 +43,11 @@ function Todo() {
         console.log(todoList)
     }
 
-    function todoStatus() {
+    function todoStatus(i) {
+        const updatedList = [...todoList]
+        updatedList[i].completed = !updatedList[i].completed;
+        setTodoList(updatedList)
+        savetolocalStorage(updatedList)
     }
 
     return (
@@ -60,8 +64,9 @@ function Todo() {
                         {todoList != [] && todoList.map((data, i) => {
                             return (<>
                                 <li className='todoList' key={i}>
-                                    <input className='todoData' type="checkbox" id='listId' onChange={todoStatus} />
-                                    <label className='todoLabel' htmlFor="listId" >{data}</label>
+                                    <input className='todoData' type="checkbox" checked={data.completed} id={`listId-${i}`} onChange={() => { todoStatus(i) }} />
+                                    <label className='todoLabel' htmlFor={`listId-${i}`}
+                                        style={{ textDecoration: data.completed ? "line-through" : "none" }}>{data.text}</label>
                                     <button className='todoButton' onClick={() => { deleteTodo(i) }}>Delete</button>
                                 </li>
                             </>)
